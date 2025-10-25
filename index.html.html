@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zanda Studio | Portfólio de Taires</title>
+  <style>
+    :root {
+      --cream: #f8f5f0;
+      --text: #1a1a1a;
+      --shadow: rgba(0,0,0,0.1);
+      --accent: #cfc7bb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: "Poppins", sans-serif; }
+
+    /* ---------- Intro Page ---------- */
+    .intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100vh;
+      background: linear-gradient(180deg, var(--cream) 0%, #fff 100%);
+      padding: 20px;
+      animation: fadeIn 1.5s ease forwards;
+    }
+    .intro img {
+      height: 130px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px var(--shadow);
+    }
+    .intro p {
+      max-width: 600px;
+      line-height: 1.6;
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 35px;
+    }
+    .intro button {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .intro button:hover {
+      background: #333;
+      box-shadow: 0 5px 15px var(--shadow);
+    }
+
+    /* ---------- Gallery Page ---------- */
+    .gallery-page {
+      display: none;
+      height: 100vh;
+      background: #000;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .gallery-page header {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 10;
+    }
+    .gallery-page header img {
+      height: 70px;
+    }
+
+    .slideshow {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .slideshow img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    .slideshow img.active {
+      opacity: 1;
+    }
+
+    /* ---------- Buttons ---------- */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: background 0.3s;
+      z-index: 20;
+    }
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .prev { left: 30px; }
+    .next { right: 30px; }
+
+    /* ---------- Contact Section ---------- */
+    .contact {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 10;
+    }
+    .contact h3 {
+      font-weight: 500;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      color: #f0f0f0;
+    }
+    .contact p {
+      color: #bbb;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+    .socials a {
+      display: inline-block;
+      margin: 0 8px;
+      text-decoration: none;
+      color: #fff;
+      border: 1px solid #fff;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .socials a:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .intro img { height: 100px; }
+      .intro p { font-size: 1rem; }
+      .nav-btn { padding: 10px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Página inicial -->
+  <section class="intro" id="intro">
+    <img src="logo.png" alt="Logo Tucci Studio">
+    <p>Bem-vindo ao meu portfólio.  
+    Sou <strong>a Taires Rosa</strong>, e criei a <strong>Zanda Studio</strong>.  
+    Este é um espaço dedicado à minha arte fotográfica — onde cada imagem conta uma história, revela emoção e captura o instante perfeito.</p>
+    <button onclick="enterGallery()">Entrar no Portfólio</button>
+  </section>
+
+  <!-- Página da galeria -->
+  <section class="gallery-page" id="galleryPage">
+    <header>
+      <img src="logo.png" alt="Logo Tucci Studio">
+    </header>
+
+    <div class="slideshow">
+      <img src="images/photo1.jpg" class="active" alt="Foto 1">
+      <img src="images/photo2.jpg" alt="Foto 2">
+      <img src="images/photo3.jpg" alt="Foto 3">
+      <img src="images/photo4.jpg" alt="Foto 4">
+      <img src="images/photo5.jpg" alt="Foto 5">
+      <img src="images/photo6.jpg" alt="Foto 6">
+      <img src="images/photo7.jpg" alt="Foto 7">
+      <img src="images/photo8.jpg" alt="Foto 8">
+      <img src="images/photo9.jpg" alt="Foto 9">
+    </div>
+
+    <!-- Botões de navegação -->
+    <button class="nav-btn prev" onclick="prevSlide()">&#10094;</button>
+    <button class="nav-btn next" onclick="nextSlide()">&#10095;</button>
+
+    <!-- Contactos -->
+    <div class="contact">
+      <h3>Conecta-te comigo</h3>
+      <p>Segue o <strong>Zanda Studio</strong> nas redes ou entra em contacto direto.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/tuccistudio" target="_blank">Instagram</a>
+        <a href="mailto:tairezandamela@gmail.com">tairezandamela@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll(".slideshow img");
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === index) slide.classList.add("active");
+      });
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      showSlide(current);
+    }
+
+    function prevSlide() {
+      current = (current - 1 + slides.length) % slides.length;
+      showSlide(current);
+    }
+
+    function enterGallery() {
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("galleryPage").style.display = "block";
+      showSlide(current);
+    }
+  </script>
+
+</body>
+</html>
